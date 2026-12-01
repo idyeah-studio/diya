@@ -24,7 +24,11 @@ import { MCP_API } from './catalog'
  */
 
 const text = (body: string) => ({ content: [{ type: 'text' as const, text: body }] })
-const readOnly = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
+/**
+ * Each tool's hints. The title goes here as well as on the tool itself: newer clients read
+ * the tool's own title, while older ones (and Claude's directory) read `annotations.title`.
+ */
+const readOnly = (title: string) => ({ title, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false })
 
 /** What the route counts: the words of each search, and the id of each component asked for. */
 export type McpCounters = { onSearch?: (search: Search) => void; onComponent?: (id: string) => void }
@@ -42,7 +46,7 @@ export function createDiyaMcpServer({ onSearch, onComponent }: McpCounters = {})
         query: z.string().min(1).max(200).describe('What the UI needs to do'),
         limit: z.number().int().min(1).max(10).optional().describe('How many to return; 5 if left out'),
       },
-      annotations: readOnly,
+      annotations: readOnly('Find a DIYA component'),
     },
     async ({ query, limit }) => {
       const result = searchComponents({ query, limit })
@@ -64,7 +68,7 @@ export function createDiyaMcpServer({ onSearch, onComponent }: McpCounters = {})
           .optional()
           .describe('Sections to return; props, accessibility and example if left out'),
       },
-      annotations: readOnly,
+      annotations: readOnly('Get a DIYA component'),
     },
     async ({ name, include }) => {
       const answer = text(getComponent({ name, include }))
@@ -86,7 +90,7 @@ export function createDiyaMcpServer({ onSearch, onComponent }: McpCounters = {})
         charts: z.boolean().optional().describe('The app needs Data Viz charts (adds echarts@6)'),
         packageManager: z.enum(['npm', 'pnpm', 'yarn', 'bun']).optional(),
       },
-      annotations: readOnly,
+      annotations: readOnly('Set up DIYA'),
     },
     async (args) => text(getSetup(args))
   )
@@ -108,7 +112,7 @@ export function createDiyaMcpServer({ onSearch, onComponent }: McpCounters = {})
         corners: z.number().min(0).max(3).optional().describe('Corner scale: 0 square, 1 default, 2 round'),
         motion: z.enum(['system', 'reduced', 'off']).optional().describe('"reduced" for fades only, "off" for none; "system" (the default) follows the device\'s Reduce Motion setting'),
       },
-      annotations: readOnly,
+      annotations: readOnly('Theme DIYA'),
     },
     async (args) => text(getTheme(args))
   )
@@ -122,7 +126,7 @@ export function createDiyaMcpServer({ onSearch, onComponent }: McpCounters = {})
       inputSchema: {
         group: z.string().max(40).optional().describe('surfaces, text, actions, statuses, space, shape, type-scale, glass, …'),
       },
-      annotations: readOnly,
+      annotations: readOnly('List DIYA tokens'),
     },
     async ({ group }) => text(listTokens({ group }))
   )
