@@ -102,6 +102,8 @@ describe('the /mcp route', () => {
     // Claude's directory reads the title from the annotations; newer clients read the tool's own.
     for (const tool of tools) expect(tool.annotations?.title, tool.name).toBe(tool.title)
     for (const tool of tools) expect(tool.title, tool.name).toBeTruthy()
+    // Descriptions describe; they never tell the model what to do (a rule of Claude's directory).
+    for (const tool of tools) expect(tool.description, tool.name).not.toMatch(/\b(call (it|this|get_|search_|list_)|you (must|should)|always|never|before (writing|you))\b/i)
     expect((await client.listResources()).resources.map((r) => r.uri)).toEqual(['diya://rules'])
     expect((await client.listPrompts()).prompts.map((p) => p.name)).toEqual(['build_screen'])
     await client.close()

@@ -83,7 +83,7 @@ export function createDiyaMcpServer({ onSearch, onComponent }: McpCounters = {})
     {
       title: 'Set up DIYA',
       description:
-        "The install command and the exact root files for an app (Next.js App Router providers and layout, or Vite's main.tsx), Tailwind v4 layer order, and DIYA's rules. Call it once per app, before writing components.",
+        "The install command and the exact root files for an app (Next.js App Router providers and layout, or Vite's main.tsx), Tailwind v4 layer order, and DIYA's rules. The same for every screen in an app, so one call is enough.",
       inputSchema: {
         framework: z.enum(['next', 'vite', 'other']).optional().describe('next if left out'),
         tailwind: z.boolean().optional().describe('The app uses Tailwind v4'),
