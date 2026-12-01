@@ -99,6 +99,9 @@ describe('the /mcp route', () => {
     const { tools } = await client.listTools()
     expect(tools.map((tool) => tool.name)).toEqual(['search_components', 'get_component', 'get_setup', 'get_theme', 'list_tokens'])
     for (const tool of tools) expect(tool.annotations, tool.name).toMatchObject({ readOnlyHint: true, openWorldHint: false })
+    // Claude's directory reads the title from the annotations; newer clients read the tool's own.
+    for (const tool of tools) expect(tool.annotations?.title, tool.name).toBe(tool.title)
+    for (const tool of tools) expect(tool.title, tool.name).toBeTruthy()
     expect((await client.listResources()).resources.map((r) => r.uri)).toEqual(['diya://rules'])
     expect((await client.listPrompts()).prompts.map((p) => p.name)).toEqual(['build_screen'])
     await client.close()
