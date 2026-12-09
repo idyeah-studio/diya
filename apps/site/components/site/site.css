@@ -500,11 +500,64 @@ a.site-menu-row:hover, button.site-menu-row:hover { background: var(--diya-color
   .site-mark-dot { fill: CanvasText; }
 }
 
-/* The shared Appearance panel, at the site's reading sizes. */
-.site-root .appearance-panel > strong { font-size: 15px; font-weight: 500; }
-.site-root .appearance-panel .segmented label > span { font-size: 13px; }
-.site-root .appearance-panel .glass-row b { font-size: 15px; }
-.site-root .appearance-panel .glass-row small { font-size: 13px; }
+/* The shared Appearance panel, compact: a small popover with a 32px toggle, the size of the header's own keys. */
+.site-root .appearance-panel { width: 236px; padding: 14px; border-radius: 16px; }
+.site-root .appearance-panel > strong { font-size: 13px; font-weight: 500; color: var(--diya-color-muted); }
+.site-root .appearance-panel .segmented { margin: 10px 0 12px; padding: 3px; gap: 2px; }
+.site-root .appearance-panel .segmented label > span { padding: 6px 8px; font-size: 13px; line-height: 20px; }
+.site-root .appearance-panel .glass-row { padding-top: 12px; }
+.site-root .appearance-panel .glass-row b { font-size: 14px; }
+.site-root .appearance-panel .glass-row small { margin-top: 2px; font-size: 13px; }
+
+/* Liquid glass on the header's keys: a lit top rim, a soft shade pooling at the bottom edge, a sheen across the
+   upper half and a lifted shadow, over a stronger blur. The fill underneath stays as it was, so the labels keep
+   their contrast over a photograph. Dark is the base; Light follows. */
+:root body .site-top .site-top-nav,
+:root body .site-top .site-top-button,
+:root body .site-top .site-top-appearance .appearance-popover > summary,
+:root body .site-top .site-top-menu-button {
+  --lg-rim: #ffffff6b; --lg-rim-low: #ffffff1f; --lg-depth: #00000000; --lg-edge: #0000008c; --lg-shadow: #00000080;
+  --lg-image: radial-gradient(120% 90% at 50% -30%, #ffffff2e, transparent 62%), linear-gradient(180deg, #ffffff1f, #ffffff08);
+  border-color: transparent;
+  background-image: var(--lg-image);
+  -webkit-backdrop-filter: blur(18px) saturate(1.8) brightness(1.06);
+  backdrop-filter: blur(18px) saturate(1.8) brightness(1.06);
+  box-shadow:
+    inset 0 1.5px 1px var(--lg-rim),
+    inset 0 -1px .5px var(--lg-rim-low),
+    inset 0 -7px 9px -7px var(--lg-depth),
+    0 0 0 .5px var(--lg-edge),
+    0 1px 2px color-mix(in srgb, var(--lg-shadow) 60%, transparent),
+    0 10px 24px -10px var(--lg-shadow);
+  transition: background-color var(--diya-duration-fast) var(--diya-ease-move), scale var(--diya-duration-fast) var(--diya-ease-move);
+}
+:root body .diya-root[data-theme='light'] .site-top .site-top-nav,
+:root body .diya-root[data-theme='light'] .site-top .site-top-button,
+:root body .diya-root[data-theme='light'] .site-top .site-top-appearance .appearance-popover > summary,
+:root body .diya-root[data-theme='light'] .site-top .site-top-menu-button {
+  --lg-rim: #ffffff; --lg-rim-low: #ffffffd9; --lg-depth: #28344a30; --lg-edge: #14181c2b; --lg-shadow: #14181c38;
+  --lg-image: radial-gradient(120% 90% at 50% -30%, #ffffffc4, transparent 62%), linear-gradient(180deg, #7682960f, #76829626);
+}
+:root body .site-top .site-top-button:active,
+:root body .site-top .site-top-appearance .appearance-popover > summary:active,
+:root body .site-top .site-top-menu-button:active { scale: .97; transition-duration: 0s; }
+@media (prefers-reduced-transparency: reduce) {
+  :root body .site-top .site-top-nav,
+  :root body .site-top .site-top-button,
+  :root body .site-top .site-top-appearance .appearance-popover > summary,
+  :root body .site-top .site-top-menu-button { -webkit-backdrop-filter: none; backdrop-filter: none; background-image: none; }
+}
+@media (forced-colors: active) {
+  :root body .site-top .site-top-nav,
+  :root body .site-top .site-top-button,
+  :root body .site-top .site-top-appearance .appearance-popover > summary,
+  :root body .site-top .site-top-menu-button { border-color: CanvasText; background-image: none; box-shadow: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root body .site-top .site-top-button:active,
+  :root body .site-top .site-top-appearance .appearance-popover > summary:active,
+  :root body .site-top .site-top-menu-button:active { scale: none; }
+}
 
 /* A provider that only carries the header (the preview home). */
 .site-root.site-root-bare { min-height: 0; background: none; }
