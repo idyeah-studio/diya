@@ -275,7 +275,7 @@ describe('the launched landing', () => {
       'Don’t take the catalog’s word for it. Here’s a whole app.',
       'Adding it to an app you have?',
       'The fine print, in large print.',
-      'Pro’s code needs nothing from us but @idyeah/diya.',
+      'Plus’s code needs nothing from us but @idyeah/diya.',
       'Library screens stay free and MIT. Relight’s screens are yours.',
       'DIYA is made by IDYeah Studio.',
       'First lit on 7 November 2026, the eve of Diwali.',
@@ -306,8 +306,8 @@ describe('the launched landing', () => {
     // The public promises, in order: four since S11.
     expect(Array.from(container.querySelectorAll('section.ld-promise ol > li')).map((li) => li.textContent?.trim())).toEqual([
       'The library stays MIT.',
-      'Pro never gets a component the library lacks.',
-      'Pro’s code needs nothing from us but @idyeah/diya.',
+      'Plus never gets a component the library lacks.',
+      'Plus’s code needs nothing from us but @idyeah/diya.',
       'Library screens stay free and MIT. Relight’s screens are yours.',
     ])
     // Screens: three pictures in the page's theme, each linking its screen, and the way to all of them.

@@ -22,7 +22,7 @@ export type SiteHeaderProps = {
 
 /**
  * The site header, option C: wordmark | Components · Patterns · Screens | Relight · GitHub · Appearance.
- * Relight (the DIYA Pro waitlist) never appears here. On phones, GitHub, npm, Copy install and
+ * On phones, Relight, GitHub, npm, Copy install and
  * Appearance move into a menu sheet. Needs an AppearanceProvider above it and
  * a DIYA provider (`.diya-root`) for its colors.
  *

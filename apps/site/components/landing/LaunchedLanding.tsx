@@ -217,11 +217,11 @@ export function LaunchedLanding() {
                 <span>The library stays MIT.</span>
               </li>
               <li>
-                <span>Pro never gets a component the library lacks.</span>
+                <span>Plus never gets a component the library lacks.</span>
               </li>
               <li>
                 <span>
-                  Pro’s code needs nothing from us but <code>@idyeah/diya</code>.
+                  Plus’s code needs nothing from us but <code>@idyeah/diya</code>.
                 </span>
               </li>
               <li>

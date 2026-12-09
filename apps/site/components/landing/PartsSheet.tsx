@@ -27,7 +27,8 @@ export function PartsSheet({ components, patterns }: { components: number; patte
   const [chosenTheme, setTheme] = useState<Theme | null>(null)
   const [chosenGlass, setGlass] = useState<boolean | null>(null)
   const theme = chosenTheme ?? site.theme
-  const glass = chosenGlass ?? site.glass
+  // Glass starts off here whatever the site is set to: the plain sheet is the first thing to see.
+  const glass = chosenGlass ?? false
 
   return (
     <div className="ld-sheet-block">
