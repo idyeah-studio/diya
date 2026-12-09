@@ -341,6 +341,10 @@ describe('site header', () => {
     expect(links.map((a) => a.getAttribute('href'))).toEqual(['/explore?area=components', '/explore?area=patterns', '/explore?area=screens'])
     // Relight is a product, not a library area: it sits on the right, before GitHub and Appearance.
     expect(document.querySelector('.site-top-end a.site-top-relight')?.getAttribute('href')).toBe('/relight')
+    // Relight is its own app: every door to it opens a new tab.
+    const doors = Array.from(document.querySelectorAll('a[href="/relight"]'))
+    expect(doors.length).toBeGreaterThan(0)
+    for (const door of doors) expect(door.getAttribute('target')).toBe('_blank')
     expect(links[0].getAttribute('aria-current')).toBeNull()
     expect(links[1].getAttribute('aria-current')).toBe('page')
     expect(links[2].getAttribute('aria-current')).toBeNull()

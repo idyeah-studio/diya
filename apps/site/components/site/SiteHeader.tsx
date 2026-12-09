@@ -144,7 +144,7 @@ export function SiteHeader({ current, heroId }: SiteHeaderProps) {
             <InstallChip variant="compact" />
           </div>
           {/* Relight is a product, not a part of the library, so it sits here and not in the pill. */}
-          <a className="site-top-relight" href={RELIGHT_PATH}>
+          <a className="site-top-relight" href={RELIGHT_PATH} target="_blank" rel="noopener">
             Try Relight
           </a>
           <a className="site-top-button site-top-icon" href={GITHUB_URL} aria-label="GitHub">
@@ -172,7 +172,7 @@ export function SiteHeader({ current, heroId }: SiteHeaderProps) {
       </div>
       <div ref={sheet} id={sheetId} className="site-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden={!open}>
         {/* On a phone the bar only has room for the library, so Relight is the menu's first row. */}
-        <a className="site-menu-row site-menu-relight" href={RELIGHT_PATH}>
+        <a className="site-menu-row site-menu-relight" href={RELIGHT_PATH} target="_blank" rel="noopener">
           <span>Relight</span>
           <small>Try one free</small>
         </a>

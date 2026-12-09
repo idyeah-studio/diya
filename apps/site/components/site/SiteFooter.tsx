@@ -78,7 +78,9 @@ export function SiteFooter() {
             <h2 id="site-foot-studio">Studio</h2>
             <ul>
               <li>
-                <a href={RELIGHT_PATH}>Relight</a>
+                <a href={RELIGHT_PATH} target="_blank" rel="noopener">
+                  Relight
+                </a>
               </li>
               <li>
                 <Link href="/privacy">Privacy</Link>

@@ -198,7 +198,7 @@ export function LaunchedLanding() {
               <div className="ld-pro-body">
                 <p>Bring any picture of a screen, answer a few questions, and get working DIYA code back.</p>
                 <div className="ld-try-row">
-                  <a className="ld-try" href={RELIGHT_PATH}>
+                  <a className="ld-try" href={RELIGHT_PATH} target="_blank" rel="noopener">
                     Try one free
                   </a>
                   <span>No card needed.</span>
