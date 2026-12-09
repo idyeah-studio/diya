@@ -64,9 +64,8 @@ describe('catalogDescription', () => {
     expect(catalogDescription({ area: 'screens', id: 'nope' })).toBe(catalogDescription({ area: 'screens', id: null }))
   })
 
-  it('says what Relight does, with no “coming” left', () => {
-    expect(catalogDescription({ area: 'pro' })).toMatch(/^Relight converts a picture of a screen into working DIYA code\./)
-    expect(catalogDescription({ area: 'pro' })).not.toMatch(/coming|Pro\b|waitlist/i)
+  it('never promises Relight is out', () => {
+    expect(catalogDescription({ area: 'pro' })).toMatch(/coming to DIYA Pro/)
   })
 })
 

@@ -29,7 +29,10 @@ export function SidebarFoot({ page, placement }: { page?: FootPage; placement: '
         </li>
         <li>
           <Link href="/explore?area=pro" className="cm-foot-link" aria-current={page === 'pro' ? 'page' : undefined}>
-            Relight
+            Relight<span className="cm-sr">, the DIYA Pro waitlist, </span>
+            <span className="site-soon" data-size="small">
+              Soon
+            </span>
           </Link>
         </li>
       </ul>

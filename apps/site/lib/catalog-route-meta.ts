@@ -41,7 +41,7 @@ export function catalogTitle(route: CatalogRoute) {
 export function catalogDescription(route: CatalogRoute) {
   // Skills & Prompts was retired before launch and its links redirect; the line is the library's.
   if (route.area === 'skills') return 'React components, patterns and whole screens, free under MIT.'
-  if (route.area === 'pro') return 'Relight converts a picture of a screen into working DIYA code. Answer a few questions; your first one is free.'
+  if (route.area === 'pro') return 'Relight is coming to DIYA Pro: from a sketch to a screen you own, as working DIYA code.'
   if (route.area === 'motion')
     return 'DIYA moves only when something changes because of you: quick and quiet, and you can turn it off.'
   if (route.area === 'screens') {
