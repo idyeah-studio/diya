@@ -57,7 +57,7 @@ export function PartsSheet({ components, patterns }: { components: number; patte
         <div className="ld-sheet-stage" data-glass={glass}>
           {glass && (
             <div className="ld-sheet-photo" aria-hidden="true">
-              <Image src="/images/concept-architecture.png" alt="" fill sizes="100vw" quality={70} />
+              <Image src="/images/concept-architecture-landing.png" alt="" fill sizes="100vw" quality={70} />
             </div>
           )}
           <div className="ld-sheet">

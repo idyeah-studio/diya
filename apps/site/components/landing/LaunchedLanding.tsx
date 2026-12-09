@@ -241,7 +241,7 @@ function Backdrop({ priority = false, position }: { priority?: boolean; position
     <>
       <div className="ld-photo" aria-hidden="true">
         <Image
-          src="/images/concept-architecture.png"
+          src="/images/concept-architecture-landing.png"
           alt=""
           fill
           sizes="100vw"
