@@ -43,7 +43,7 @@ html:has(:is(.site-root, .waitlist-page)) .skip-link:focus-visible { outline: 2p
 .site-mark-dot { fill: var(--site-dot); }
 
 /* Header */
-/* One header on every page: the same 72px bar (64px on phones), the same
+/* One header on every page: the same bar (56px on desktop, set at the end of this file; 64px on phones), the same
    grid and the same controls. It is clear at the top of any page and turns
    to frosted glass that fades out below it, with no hairline, once content scrolls under it (SiteHeader sets
    data-solid). The solid material sits on ::before, so the header itself is
@@ -579,3 +579,19 @@ a.site-menu-row:hover, button.site-menu-row:hover { background: var(--diya-color
 
 /* The install chip needs room beside Try Relight: under 1520px it would run into the library pill, so it stays away. */
 @media (max-width: 1519px) { .site-top .site-top-chip { display: none; } }
+
+/* The compact header, on every page from 761px up: a 56px bar set 12px down, a smaller wordmark and 34px keys. */
+@media (min-width: 761px) {
+  .site-top { padding-top: 12px; }
+  .site-top-bar { height: 56px; }
+  .site-top-home { width: 70px; }
+  .site-top-nav { padding: 2px; }
+  .site-top-nav a { padding: 4px 14px; font-size: 14px; }
+  .site-top-button { height: 34px; padding: 0 13px; gap: 7px; font-size: 14px; }
+  .site-top .site-top-button.site-top-icon { width: 34px; padding: 0; }
+  .site-top-relight { height: 34px; padding: 0 14px; font-size: 14px; }
+  .site-top-end { gap: 8px; }
+  .site-top .appearance-popover > summary { width: 34px; height: 34px; }
+  .site-top-appearance .appearance-panel { top: 42px; }
+  .site-top .site-chip[data-variant='compact'] { height: 34px; }
+}
