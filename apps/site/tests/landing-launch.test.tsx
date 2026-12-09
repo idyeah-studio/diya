@@ -267,8 +267,9 @@ describe('the launched landing', () => {
       '40+ components and patterns, and 30+ screens for React. Free, MIT, yours to own.',
       'Explore the library',
       'What’s in the package',
-      'Relight, Coming to DIYA Pro',
-      'From a sketch to a screen you own.',
+      'Convert a picture to a screen.',
+      'Try one free',
+      'No card needed.',
       'Bring any picture of a screen, answer a few questions, and get working DIYA code back.',
       'A small invoicing app made only from DIYA: four screens, no Tailwind, about 300 lines of its own CSS.',
       'Don’t take the catalog’s word for it. Here’s a whole app.',
@@ -339,7 +340,7 @@ describe('site header', () => {
     expect(links.map((a) => a.textContent)).toEqual(['Components', 'Patterns', 'Screens'])
     expect(links.map((a) => a.getAttribute('href'))).toEqual(['/explore?area=components', '/explore?area=patterns', '/explore?area=screens'])
     // Relight is a product, not a library area: it sits on the right, before GitHub and Appearance.
-    expect(document.querySelector('.site-top-end a.site-top-relight')?.getAttribute('href')).toBe('/#pro')
+    expect(document.querySelector('.site-top-end a.site-top-relight')?.getAttribute('href')).toBe('/relight')
     expect(links[0].getAttribute('aria-current')).toBeNull()
     expect(links[1].getAttribute('aria-current')).toBe('page')
     expect(links[2].getAttribute('aria-current')).toBeNull()

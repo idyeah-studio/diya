@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
 import { Appearance, useAppearance } from '../../app/Appearance'
 import { FlameMark } from './FlameMark'
 import { InstallChip } from './InstallChip'
-import { GITHUB_URL, NPM_URL, GitHubIcon } from './links'
+import { GITHUB_URL, NPM_URL, RELIGHT_PATH, GitHubIcon } from './links'
 import { SiteStyles } from './SiteStyles'
 import { SYSTEM_THEME_SCRIPT } from './system-theme'
 
@@ -143,11 +143,10 @@ export function SiteHeader({ current, heroId }: SiteHeaderProps) {
           <div className="site-top-chip" data-shown={chip || undefined} inert={!chip}>
             <InstallChip variant="compact" />
           </div>
-          {/* Relight is a product, not a part of the library, so it sits here and not in the pill. It is not open
-              yet, so the link goes to its section on the home page. */}
-          <Link className="site-top-relight" href="/#pro">
+          {/* Relight is a product, not a part of the library, so it sits here and not in the pill. */}
+          <a className="site-top-relight" href={RELIGHT_PATH}>
             Try Relight
-          </Link>
+          </a>
           <a className="site-top-button site-top-icon" href={GITHUB_URL} aria-label="GitHub">
             <GitHubIcon />
           </a>
@@ -173,10 +172,10 @@ export function SiteHeader({ current, heroId }: SiteHeaderProps) {
       </div>
       <div ref={sheet} id={sheetId} className="site-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden={!open}>
         {/* On a phone the bar only has room for the library, so Relight is the menu's first row. */}
-        <Link className="site-menu-row site-menu-relight" href="/#pro" onClick={() => setOpen(false)}>
+        <a className="site-menu-row site-menu-relight" href={RELIGHT_PATH}>
           <span>Relight</span>
-          <small>Coming to DIYA Pro</small>
-        </Link>
+          <small>Try one free</small>
+        </a>
         <a className="site-menu-row" href={GITHUB_URL}>
           <span>GitHub</span>
           <small>idyeah-studio/diya</small>

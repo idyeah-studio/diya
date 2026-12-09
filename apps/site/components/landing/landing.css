@@ -504,3 +504,16 @@
 
 /* The first section sits closer to the hero. */
 @media (min-width: 761px) { .ld-hero + .ld-section { padding-top: 56px; } }
+
+/* Relight's own button: the page's one vermilion action, white label in every mode. */
+.ld-try-row { display: flex; align-items: center; gap: 14px; margin-top: 18px; }
+.ld-try-row span { font-size: 14px; color: var(--site-ink-soft); }
+.ld-try {
+  display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 999px;
+  font-size: 15px; font-weight: 560; color: #fff; background: var(--site-dot); white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), 0 1px 2px rgb(0 0 0 / .18);
+  transition: background-color var(--diya-duration-fast, 120ms) ease;
+}
+.ld-try:hover { background: color-mix(in srgb, var(--site-dot) 90%, #000); }
+.ld-try:active { background: color-mix(in srgb, var(--site-dot) 80%, #000); scale: .98; transition-duration: 0s; }
+.ld-try:focus-visible { outline: 2px solid var(--diya-color-text); outline-offset: 2px; }

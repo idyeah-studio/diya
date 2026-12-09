@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { GITHUB_URL, GitHubIcon } from '../site/links'
+import { GITHUB_URL, GitHubIcon, RELIGHT_PATH } from '../site/links'
 import { SiteFooter } from '../site/SiteFooter'
 import { NapkinSketch } from '../community/NapkinSketch'
 import {
@@ -9,7 +9,6 @@ import {
   InstallLine,
   PartsSheet,
   ProScreen,
-  ProWaitlist,
   SiteHeader,
   SiteProvider,
 } from './islands'
@@ -193,23 +192,20 @@ export function LaunchedLanding() {
               <div>
                 <p className="site-relight">
                   <span className="site-relight-name">Relight</span>
-                  <span className="sr-only">,</span> <span className="site-soon">Coming to DIYA Pro</span>
                 </p>
-                <h2 id="pro-title">From a sketch to a screen you own.</h2>
+                <h2 id="pro-title">Convert a picture to a screen.</h2>
               </div>
               <div className="ld-pro-body">
                 <p>Bring any picture of a screen, answer a few questions, and get working DIYA code back.</p>
-                <p>It’s the one paid part of DIYA, and it isn’t ready yet.</p>
+                <div className="ld-try-row">
+                  <a className="ld-try" href={RELIGHT_PATH}>
+                    Try one free
+                  </a>
+                  <span>No card needed.</span>
+                </div>
               </div>
             </div>
             <ProStages />
-            <div className="ld-join" data-waitlist-block="">
-              <div className="ld-join-lead">
-                <h3>Get on the list</h3>
-                <p>You’ll hear the moment Relight opens.</p>
-              </div>
-              <ProWaitlist source="landing" />
-            </div>
           </div>
         </section>
 
