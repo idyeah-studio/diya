@@ -45,7 +45,7 @@ html:has(:is(.site-root, .waitlist-page)) .skip-link:focus-visible { outline: 2p
 /* Header */
 /* One header on every page: the same 72px bar (64px on phones), the same
    grid and the same controls. It is clear at the top of any page and turns
-   solid, with a hairline, once content scrolls under it (SiteHeader sets
+   to frosted glass that fades out below it, with no hairline, once content scrolls under it (SiteHeader sets
    data-solid). The solid material sits on ::before, so the header itself is
    never a backdrop root: its popovers can blur the page, not just the bar. */
 .site-top {
@@ -57,13 +57,16 @@ html:has(:is(.site-root, .waitlist-page)) .skip-link:focus-visible { outline: 2p
 .site-top::before {
   content: '';
   position: absolute;
-  inset: 0;
+  inset: 0 0 -28px;
   z-index: -1;
   opacity: 0;
   pointer-events: none;
-  background: color-mix(in srgb, var(--site-ground) 86%, transparent);
-  box-shadow: 0 1px 0 color-mix(in srgb, var(--diya-color-line) 60%, transparent);
-  backdrop-filter: blur(16px) saturate(1.1);
+  /* No bar and no hairline: the page slides under frosted glass that fades out at its lower edge. */
+  background: color-mix(in srgb, var(--site-ground) 62%, transparent);
+  -webkit-backdrop-filter: saturate(1.6) blur(22px);
+  backdrop-filter: saturate(1.6) blur(22px);
+  -webkit-mask-image: linear-gradient(#000 0, #000 58%, transparent 100%);
+  mask-image: linear-gradient(#000 0, #000 58%, transparent 100%);
   transition: opacity var(--diya-duration-medium) var(--diya-ease-move);
 }
 .site-top[data-solid]::before { opacity: 1; }
@@ -573,3 +576,6 @@ a.site-menu-row:hover, button.site-menu-row:hover { background: var(--diya-color
 .site-top-relight:active { background: color-mix(in srgb, var(--site-dot) 80%, #000); scale: .98; transition-duration: 0s; }
 .site-top-relight:focus-visible { outline: 2px solid var(--diya-color-text); outline-offset: 2px; }
 .site-top .site-top-button.site-top-icon { width: 40px; padding: 0; justify-content: center; }
+
+/* The install chip needs room beside Try Relight: under 1520px it would run into the library pill, so it stays away. */
+@media (max-width: 1519px) { .site-top .site-top-chip { display: none; } }
