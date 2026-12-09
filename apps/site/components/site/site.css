@@ -564,11 +564,12 @@ a.site-menu-row:hover, button.site-menu-row:hover { background: var(--diya-color
 
 /* Relight in the header: a fourth link in the bar where it fits, the menu's first row on a phone. */
 .site-top-relight {
-  display: inline-flex; align-items: center; height: 40px; padding: 0 12px; border-radius: 999px;
-  font-size: 15px; font-weight: 500; color: var(--diya-color-text); white-space: nowrap;
+  display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 999px;
+  font-size: 15px; font-weight: 560; color: #fff; background: var(--site-dot); white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), 0 1px 2px rgb(0 0 0 / .18);
   transition: background-color var(--diya-duration-fast, 120ms) ease;
 }
-.site-top-relight:hover { background: color-mix(in srgb, var(--diya-color-text) 7%, transparent); }
-.site-top-relight:active { background: color-mix(in srgb, var(--diya-color-text) 13%, transparent); }
+.site-top-relight:hover { background: color-mix(in srgb, var(--site-dot) 90%, #000); }
+.site-top-relight:active { background: color-mix(in srgb, var(--site-dot) 80%, #000); scale: .98; transition-duration: 0s; }
 .site-top-relight:focus-visible { outline: 2px solid var(--diya-color-text); outline-offset: 2px; }
 .site-top .site-top-button.site-top-icon { width: 40px; padding: 0; justify-content: center; }

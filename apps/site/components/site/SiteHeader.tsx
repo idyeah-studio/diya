@@ -146,7 +146,7 @@ export function SiteHeader({ current, heroId }: SiteHeaderProps) {
           {/* Relight is a product, not a part of the library, so it sits here and not in the pill. It is not open
               yet, so the link goes to its section on the home page. */}
           <Link className="site-top-relight" href="/#pro">
-            Relight
+            Try Relight
           </Link>
           <a className="site-top-button site-top-icon" href={GITHUB_URL} aria-label="GitHub">
             <GitHubIcon />
