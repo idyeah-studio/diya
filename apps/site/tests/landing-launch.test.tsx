@@ -329,15 +329,17 @@ describe('the launched landing', () => {
 })
 
 describe('site header', () => {
-  it('marks the current library area and ends on Relight', () => {
+  it('marks the current library area and keeps Relight out of the library pill', () => {
     render(
       <WithAppearance>
         <SiteHeader current="patterns" />
       </WithAppearance>,
     )
     const links = Array.from(screen.getByRole('navigation', { name: 'Library' }).querySelectorAll('a'))
-    expect(links.map((a) => a.textContent)).toEqual(['Components', 'Patterns', 'Screens', 'Relight'])
-    expect(links.map((a) => a.getAttribute('href'))).toEqual(['/explore?area=components', '/explore?area=patterns', '/explore?area=screens', '/#pro'])
+    expect(links.map((a) => a.textContent)).toEqual(['Components', 'Patterns', 'Screens'])
+    expect(links.map((a) => a.getAttribute('href'))).toEqual(['/explore?area=components', '/explore?area=patterns', '/explore?area=screens'])
+    // Relight is a product, not a library area: it sits on the right, before GitHub and Appearance.
+    expect(document.querySelector('.site-top-end a.site-top-relight')?.getAttribute('href')).toBe('/#pro')
     expect(links[0].getAttribute('aria-current')).toBeNull()
     expect(links[1].getAttribute('aria-current')).toBe('page')
     expect(links[2].getAttribute('aria-current')).toBeNull()

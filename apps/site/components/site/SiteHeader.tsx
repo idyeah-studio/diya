@@ -21,7 +21,7 @@ export type SiteHeaderProps = {
 }
 
 /**
- * The site header, option C: wordmark | Components · Patterns · Screens · Relight | GitHub · Appearance.
+ * The site header, option C: wordmark | Components · Patterns · Screens | Relight · GitHub · Appearance.
  * Relight (the DIYA Pro waitlist) never appears here. On phones, GitHub, npm, Copy install and
  * Appearance move into a menu sheet. Needs an AppearanceProvider above it and
  * a DIYA provider (`.diya-root`) for its colors.
@@ -138,16 +138,18 @@ export function SiteHeader({ current, heroId }: SiteHeaderProps) {
           <Link href="/explore?area=screens" aria-current={current === 'screens' ? 'page' : undefined}>
             Screens
           </Link>
-          {/* Relight is not open yet, so this goes to its section on the home page. */}
-          <Link href="/#pro" className="site-top-nav-relight">Relight</Link>
         </nav>
         <div className="site-top-end">
           <div className="site-top-chip" data-shown={chip || undefined} inert={!chip}>
             <InstallChip variant="compact" />
           </div>
-          <a className="site-top-button" href={GITHUB_URL}>
+          {/* Relight is a product, not a part of the library, so it sits here and not in the pill. It is not open
+              yet, so the link goes to its section on the home page. */}
+          <Link className="site-top-relight" href="/#pro">
+            Relight
+          </Link>
+          <a className="site-top-button site-top-icon" href={GITHUB_URL} aria-label="GitHub">
             <GitHubIcon />
-            GitHub
           </a>
           {!phone && (
             <div className="site-top-appearance">
@@ -170,7 +172,7 @@ export function SiteHeader({ current, heroId }: SiteHeaderProps) {
         </div>
       </div>
       <div ref={sheet} id={sheetId} className="site-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden={!open}>
-        {/* On a phone the bar has no room for a fourth link, so Relight is the menu's first row. */}
+        {/* On a phone the bar only has room for the library, so Relight is the menu's first row. */}
         <Link className="site-menu-row site-menu-relight" href="/#pro" onClick={() => setOpen(false)}>
           <span>Relight</span>
           <small>Coming to DIYA Pro</small>

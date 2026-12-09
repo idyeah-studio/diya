@@ -481,6 +481,9 @@
   .site-landing-root .site-top-nav { padding: 2px; }
   .site-landing-root .site-top-nav a { padding: 4px 14px; font-size: 14px; }
   .site-landing-root .site-top-button { height: 34px; padding: 0 13px; gap: 7px; font-size: 14px; }
+  .site-landing-root .site-top .site-top-button.site-top-icon { width: 34px; padding: 0; }
+  .site-landing-root .site-top-relight { height: 34px; padding: 0 11px; font-size: 14px; }
+  .site-landing-root .site-top-end { gap: 8px; }
   .site-landing-root .site-top .appearance-popover > summary { width: 34px; height: 34px; }
   .site-landing-root .site-top-appearance .appearance-panel { top: 42px; }
   .site-landing-root .site-top .site-chip[data-variant='compact'] { height: 34px; }

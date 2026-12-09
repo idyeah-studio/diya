@@ -454,7 +454,7 @@ a.site-menu-row:hover, button.site-menu-row:hover { background: var(--diya-color
   padding-bottom: 72px;
   border-bottom: 1px solid var(--diya-color-line);
 }
-.site-foot-home { display: block; width: 132px; color: var(--diya-color-text); border-radius: 6px; }
+.site-foot-home { display: block; width: 84px; color: var(--diya-color-text); border-radius: 6px; }
 .site-foot-brand p { margin: 22px 0 0; font-size: 14px; line-height: 1.5; max-width: 30ch; }
 .site-foot h2 { margin: 0 0 16px; font-size: 13px; font-weight: 500; letter-spacing: .02em; color: var(--diya-color-muted); }
 .site-foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
@@ -563,8 +563,12 @@ a.site-menu-row:hover, button.site-menu-row:hover { background: var(--diya-color
 .site-root.site-root-bare { min-height: 0; background: none; }
 
 /* Relight in the header: a fourth link in the bar where it fits, the menu's first row on a phone. */
-.site-menu-relight { display: none; }
-@media (max-width: 520px) {
-  .site-top-nav .site-top-nav-relight { display: none; }
-  .site-menu-relight { display: flex; }
+.site-top-relight {
+  display: inline-flex; align-items: center; height: 40px; padding: 0 12px; border-radius: 999px;
+  font-size: 15px; font-weight: 500; color: var(--diya-color-text); white-space: nowrap;
+  transition: background-color var(--diya-duration-fast, 120ms) ease;
 }
+.site-top-relight:hover { background: color-mix(in srgb, var(--diya-color-text) 7%, transparent); }
+.site-top-relight:active { background: color-mix(in srgb, var(--diya-color-text) 13%, transparent); }
+.site-top-relight:focus-visible { outline: 2px solid var(--diya-color-text); outline-offset: 2px; }
+.site-top .site-top-button.site-top-icon { width: 40px; padding: 0; justify-content: center; }
