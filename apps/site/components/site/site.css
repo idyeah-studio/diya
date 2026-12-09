@@ -561,3 +561,10 @@ a.site-menu-row:hover, button.site-menu-row:hover { background: var(--diya-color
 
 /* A provider that only carries the header (the preview home). */
 .site-root.site-root-bare { min-height: 0; background: none; }
+
+/* Relight in the header: a fourth link in the bar where it fits, the menu's first row on a phone. */
+.site-menu-relight { display: none; }
+@media (max-width: 520px) {
+  .site-top-nav .site-top-nav-relight { display: none; }
+  .site-menu-relight { display: flex; }
+}

@@ -283,7 +283,7 @@ describe('the launched landing', () => {
     // The section headings count the package's own API, so they need no edit when it grows.
     const kinds = Object.values(API.items as Record<string, { kind: string }>).map((item) => item.kind)
     const count = (kind: string) => kinds.filter((k) => k === kind).length
-    for (const line of [`${count('component')} components.`, `All ${count('component')} components`, `${count('pattern')} patterns.`])
+    for (const line of [`${count('component')} components, ${count('pattern')} patterns, `, `All ${count('component')} components`])
       expect(text).toContain(line)
     // The Appearance panel's own copy is phase B's (app/Appearance.tsx).
     const ours = `${container.querySelector('main')?.textContent} ${container.querySelector('footer')?.textContent}`
@@ -329,19 +329,18 @@ describe('the launched landing', () => {
 })
 
 describe('site header', () => {
-  it('marks the current library area and keeps Relight out', () => {
+  it('marks the current library area and ends on Relight', () => {
     render(
       <WithAppearance>
         <SiteHeader current="patterns" />
       </WithAppearance>,
     )
     const links = Array.from(screen.getByRole('navigation', { name: 'Library' }).querySelectorAll('a'))
-    expect(links.map((a) => a.textContent)).toEqual(['Components', 'Patterns', 'Screens'])
-    expect(links.map((a) => a.getAttribute('href'))).toEqual(['/explore?area=components', '/explore?area=patterns', '/explore?area=screens'])
+    expect(links.map((a) => a.textContent)).toEqual(['Components', 'Patterns', 'Screens', 'Relight'])
+    expect(links.map((a) => a.getAttribute('href'))).toEqual(['/explore?area=components', '/explore?area=patterns', '/explore?area=screens', '/#pro'])
     expect(links[0].getAttribute('aria-current')).toBeNull()
     expect(links[1].getAttribute('aria-current')).toBe('page')
     expect(links[2].getAttribute('aria-current')).toBeNull()
-    expect(document.body.textContent).not.toContain('Relight')
     expect(screen.getByRole('link', { name: 'GitHub' }).getAttribute('href')).toBe('https://github.com/idyeah-studio/diya')
   })
 

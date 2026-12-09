@@ -102,13 +102,16 @@ export function LaunchedLanding() {
           <div className="ld-wrap">
             <div className="ld-section-head">
               <h2 id="package-title">What’s in the package</h2>
+              <p className="ld-counts">
+                {COMPONENTS} components, {PATTERNS} patterns, {readyScreens.length} screens.
+              </p>
               <InstallLine />
             </div>
             <PartsSheet components={COMPONENTS} patterns={PATTERNS} />
             <div className="ld-patterns">
               <div className="ld-sub-head">
                 <div>
-                  <h3>{PATTERNS} patterns.</h3>
+                  <h3>Patterns</h3>
                   <p>The bigger pieces, already put together.</p>
                 </div>
               </div>
@@ -126,7 +129,7 @@ export function LaunchedLanding() {
             <div className="ld-patterns ld-screens">
               <div className="ld-sub-head">
                 <div>
-                  <h3>{readyScreens.length} screens.</h3>
+                  <h3>Screens</h3>
                   <p>Whole pages, one file each, ready to paste.</p>
                 </div>
                 <Link className="ld-screens-all" href="/explore?area=screens">

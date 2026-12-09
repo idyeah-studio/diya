@@ -33,7 +33,7 @@ export function PartsSheet({ components, patterns }: { components: number; patte
     <div className="ld-sheet-block">
       <div className="ld-sub-head">
         <div>
-          <h3>{components} components.</h3>
+          <h3>Components</h3>
           <p>Button to Date Picker, built to work with a keyboard and a screen reader.</p>
         </div>
         <div className="ld-finish" role="group" aria-label="Finish of the sheet below">
