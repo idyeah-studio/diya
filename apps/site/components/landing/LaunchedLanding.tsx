@@ -3,7 +3,6 @@ import Link from 'next/link'
 import { GITHUB_URL, GitHubIcon } from '../site/links'
 import { SiteFooter } from '../site/SiteFooter'
 import { NapkinSketch } from '../community/NapkinSketch'
-import { ORIEL_SCREENS } from '../oriel/links'
 import {
   CreateChip,
   GlassCards,
@@ -50,17 +49,16 @@ const specs = [
   [
     'Your brand.',
     <>
-      <code>brandColor</code> and <code>fontFamily</code> on the provider. Want more? Build a theme in the library and
-      take home one CSS file.
+      <code>brandColor</code> and <code>fontFamily</code> on the provider, or a full theme as one CSS file.
     </>,
   ],
   [
     'Your language.',
     <>
-      Every built-in string, from “Previous” to screen-reader text, through <code>messages</code> and <code>locale</code>.
+      Every built-in string, through <code>messages</code> and <code>locale</code>.
     </>,
   ],
-  ['DIYA Sans.', <>Our typeface ships with the styles, so there’s no font to fetch from anywhere else.</>],
+  ['DIYA Sans.', <>Our typeface ships with the styles. No font to fetch.</>],
 ] as const
 
 /** The home page from the launch moment on. Server-rendered; only the
@@ -94,7 +92,6 @@ export function LaunchedLanding() {
                     Source on GitHub
                   </a>
                 </li>
-                <li>MIT license</li>
                 <li>React 18.3 and 19</li>
               </ul>
             </div>
@@ -105,7 +102,6 @@ export function LaunchedLanding() {
           <div className="ld-wrap">
             <div className="ld-section-head">
               <h2 id="package-title">What’s in the package</h2>
-              <p>One install. Nothing held back for later.</p>
               <InstallLine />
             </div>
             <PartsSheet components={COMPONENTS} patterns={PATTERNS} />
@@ -113,7 +109,7 @@ export function LaunchedLanding() {
               <div className="ld-sub-head">
                 <div>
                   <h3>{PATTERNS} patterns.</h3>
-                  <p>Tables, forms, wizards, charts, a chatbot: the bigger pieces, already put together.</p>
+                  <p>The bigger pieces, already put together.</p>
                 </div>
               </div>
               <ol className="ld-index">
@@ -131,7 +127,7 @@ export function LaunchedLanding() {
               <div className="ld-sub-head">
                 <div>
                   <h3>{readyScreens.length} screens.</h3>
-                  <p>Whole pages, ready to paste: one file each, with sample data and every state already working.</p>
+                  <p>Whole pages, one file each, ready to paste.</p>
                 </div>
                 <Link className="ld-screens-all" href="/explore?area=screens">
                   All {readyScreens.length} screens
@@ -180,10 +176,7 @@ export function LaunchedLanding() {
               <h2 id="glass-title">
                 Glass is one prop: <code>glass</code>
               </h2>
-              <p>
-                Same component, same code. Add the prop and every surface turns to frosted glass over whatever sits
-                behind it. Free, like the rest.
-              </p>
+              <p>Same component, same code. Every surface turns to frosted glass.</p>
             </div>
             <GlassCards />
           </div>
@@ -202,13 +195,7 @@ export function LaunchedLanding() {
                 <h2 id="pro-title">From a sketch to a screen you own.</h2>
               </div>
               <div className="ld-pro-body">
-                <p>
-                  <b>Any picture of a screen.</b> A screenshot, a wireframe, a whiteboard photo, a napkin sketch.
-                </p>
-                <p>
-                  <b>Any kind of app.</b> Dashboards, settings, sign-up flows, landing pages, admin tools. Answer a
-                  few questions and get working DIYA code back.
-                </p>
+                <p>Bring any picture of a screen, answer a few questions, and get working DIYA code back.</p>
                 <p>It’s the one paid part of DIYA, and it isn’t ready yet.</p>
               </div>
             </div>
@@ -216,7 +203,7 @@ export function LaunchedLanding() {
             <div className="ld-join" data-waitlist-block="">
               <div className="ld-join-lead">
                 <h3>Get on the list</h3>
-                <p>No date yet. Join, and you’ll hear the moment Relight opens.</p>
+                <p>You’ll hear the moment Relight opens.</p>
               </div>
               <ProWaitlist source="landing" />
             </div>
@@ -308,12 +295,6 @@ function ProStages() {
         <ProScreen />
         <p className="ld-made-of">
           Made of <code>SideNavigation</code> · <code>Metric</code> · <code>Table</code> · <code>Tag</code>
-        </p>
-        <p className="ld-made-of ld-real">
-          <a href={ORIEL_SCREENS.invoices.href} target="_blank" rel="noopener">
-            This screen is real. Open Oriel <span aria-hidden="true">→</span>
-            <span className="sr-only">, in a new tab</span>
-          </a>
         </p>
       </li>
     </ol>

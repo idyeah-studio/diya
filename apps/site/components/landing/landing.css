@@ -93,7 +93,7 @@
   letter-spacing: -.03em;
   max-width: 18ch;
 }
-.ld-section-head p { margin: 14px 0 0; font-size: 17px; line-height: 1.45; }
+.ld-section-head p { margin: 14px 0 0; font-size: 15px; line-height: 1.5; }
 .site-landing .ld-section-head p { color: var(--site-ink-soft); }
 .ld-sub-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 40px; margin-bottom: 24px; }
 .ld-sub-head h3 { margin: 0; font-size: 20px; font-weight: 500; letter-spacing: -.02em; }
@@ -133,7 +133,7 @@
 .ld-sheet-stage[data-glass='true'] .ld-cell[data-more] { background: color-mix(in srgb, var(--diya-color-raised) 62%, transparent); }
 .ld-cell[data-more] { align-content: end; grid-template-rows: 1fr; }
 .ld-more { align-self: end; font-size: 20px; font-weight: 500; letter-spacing: -.02em; line-height: 1.15; color: var(--diya-color-text); border-radius: 4px; }
-.ld-more span { display: block; margin-top: 10px; font-size: 15px; font-weight: 400; letter-spacing: 0; color: var(--diya-color-muted); }
+.ld-more span { display: inline-block; margin-left: 4px; font-size: 15px; font-weight: 400; letter-spacing: 0; color: var(--diya-color-muted); }
 .ld-more:hover span { color: var(--diya-color-text); }
 .ld-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 .ld-stack { display: grid; gap: 16px; justify-items: start; }
@@ -306,7 +306,7 @@
 .ld-oriel { border-top: 1px solid var(--diya-color-line); }
 .ld-oriel-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: start; }
 .ld-oriel h2 { margin: 0; font-weight: 560; font-stretch: 108%; font-size: 34px; line-height: 1.1; letter-spacing: -.03em; max-width: 20ch; text-wrap: balance; }
-.ld-oriel-lede { margin: 18px 0 0; max-width: 46ch; font-size: 17px; line-height: 1.5; }
+.ld-oriel-lede { margin: 18px 0 0; max-width: 46ch; font-size: 15px; line-height: 1.5; }
 .site-landing .ld-oriel-lede { color: var(--site-ink-soft); }
 .ld-oriel-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 32px; }
 .site-landing .ld-oriel-actions .diya-button[data-size='large'] { min-height: 48px; padding-inline: 22px; text-decoration: none; }

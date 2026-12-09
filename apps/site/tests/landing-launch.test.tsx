@@ -267,12 +267,10 @@ describe('the launched landing', () => {
       '40+ components and patterns, and 30+ screens for React. Free, MIT, yours to own.',
       'Explore the library',
       'What’s in the package',
-      'One install. Nothing held back for later.',
       'Relight, Coming to DIYA Pro',
       'From a sketch to a screen you own.',
-      'Any picture of a screen. A screenshot, a wireframe, a whiteboard photo, a napkin sketch.',
-      'Any kind of app. Dashboards, settings, sign-up flows, landing pages, admin tools.',
-      'Invoices are just the example. The same pieces build a booking tool, a CRM, or your settings page.',
+      'Bring any picture of a screen, answer a few questions, and get working DIYA code back.',
+      'A small invoicing app made only from DIYA: four screens, no Tailwind, about 300 lines of its own CSS.',
       'Don’t take the catalog’s word for it. Here’s a whole app.',
       'Adding it to an app you have?',
       'The fine print, in large print.',
@@ -285,7 +283,7 @@ describe('the launched landing', () => {
     // The section headings count the package's own API, so they need no edit when it grows.
     const kinds = Object.values(API.items as Record<string, { kind: string }>).map((item) => item.kind)
     const count = (kind: string) => kinds.filter((k) => k === kind).length
-    for (const line of [`${count('component')} components.`, `All ${count('component')} components`, `And the ${count('pattern')} patterns below.`, `${count('pattern')} patterns.`])
+    for (const line of [`${count('component')} components.`, `All ${count('component')} components`, `${count('pattern')} patterns.`])
       expect(text).toContain(line)
     // The Appearance panel's own copy is phase B's (app/Appearance.tsx).
     const ours = `${container.querySelector('main')?.textContent} ${container.querySelector('footer')?.textContent}`

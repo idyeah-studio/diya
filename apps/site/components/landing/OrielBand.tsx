@@ -16,11 +16,7 @@ export function OrielBand() {
           </p>
           <h2 id="oriel-title">Don’t take the catalog’s word for it. Here’s a whole app.</h2>
           <p className="ld-oriel-lede">
-            Oriel is a small invoicing app made only from DIYA: four screens, no Tailwind, and about 300 lines of its
-            own CSS. Click anything; the invoices start fresh when you reload.
-          </p>
-          <p className="ld-oriel-lede">
-            Invoices are just the example. The same pieces build a booking tool, a CRM, or your settings page.
+            A small invoicing app made only from DIYA: four screens, no Tailwind, about 300 lines of its own CSS.
           </p>
           <div className="ld-oriel-actions">
             <a className="diya-button" data-variant="solid" data-size="large" data-shape="pill" href={ORIEL_URL} target="_blank" rel="noopener">

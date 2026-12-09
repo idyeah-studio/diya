@@ -120,8 +120,8 @@ export function PartsSheet({ components, patterns }: { components: number; patte
             </Cell>
             <div className="ld-cell" data-more="">
               <Link className="ld-more" href="/explore?area=components">
-                All {components} components
-                <span>And the {patterns} patterns below. →</span>
+                All {components} components{' '}
+                <span className="ld-index-go" aria-hidden="true">→</span>
               </Link>
             </div>
           </div>
