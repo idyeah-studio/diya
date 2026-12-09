@@ -28,9 +28,9 @@
   gap: 64px;
   align-items: center;
   max-width: 1328px;
-  min-height: max(440px, min(54svh, 500px));
+  min-height: max(480px, min(60svh, 560px));
   margin: 0 auto;
-  padding: 96px 0 24px;
+  padding: 128px 0 32px;
 }
 .ld-hero-copy { min-width: 0; }
 .ld-hero h1 {
@@ -109,7 +109,8 @@
 /* The parts sheet */
 .ld-sheet-provider { background: transparent; color: var(--diya-color-text); }
 .ld-sheet-stage { position: relative; isolation: isolate; background: var(--site-ground); border-radius: 4px; }
-.ld-sheet-photo { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: 4px; }
+/* The photo starts inside the grid's top and left lines, so those lines sit on the page and stay one even gray. */
+.ld-sheet-photo { position: absolute; inset: 1px 0 0 1px; z-index: -1; overflow: hidden; border-radius: 4px; }
 .ld-sheet-photo img { object-fit: cover; object-position: 40% 55%; filter: grayscale(1) brightness(.7) contrast(1.05); }
 .ld-sheet-provider[data-theme='light'] .ld-sheet-photo img { filter: grayscale(1) brightness(1.45) contrast(.8); }
 .ld-sheet { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--diya-color-line); border-left: 1px solid var(--diya-color-line); }
@@ -504,7 +505,7 @@
 #pro { scroll-margin-top: 68px; }
 
 /* The first section sits closer to the hero. */
-@media (min-width: 761px) { .ld-hero + .ld-section { padding-top: 56px; } }
+@media (min-width: 761px) { .ld-hero + .ld-section { padding-top: 80px; } }
 
 /* Relight's own button: the page's one vermilion action, white label in every mode. */
 .ld-try-row { display: flex; align-items: center; gap: 14px; margin-top: 18px; }
