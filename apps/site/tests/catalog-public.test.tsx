@@ -23,39 +23,34 @@ function sidebar(node: React.ReactNode) {
   )
 }
 
-function proEntry() {
-  return screen.getByRole('link', { name: /^Relight/ })
-}
-
 describe('catalog sidebar foot', () => {
-  it('pins the install command, the request page and the one Relight entry under the component list', () => {
+  it('pins the install command, Motion and the request page under the component list, with no Relight row', () => {
     sidebar(<AtomicSidebar current="button" />)
     const aside = screen.getByRole('complementary', { name: 'Component library' })
     expect(within(aside).getByRole('group', { name: 'Install DIYA' }).textContent).toContain('npm install @idyeah/diya')
     within(aside).getByRole('button', { name: 'Copy install command: npm install @idyeah/diya' })
     const links = within(aside).getByRole('list', { name: 'More from DIYA' })
     expect(within(links).getByRole('link', { name: 'Ask for a component' }).getAttribute('href')).toBe('/ask')
-    const entry = proEntry()
-    expect(entry.getAttribute('href')).toBe('/explore?area=pro')
-    expect(entry.textContent).toBe('Relight, the DIYA Pro waitlist, Soon')
-    expect(entry.hasAttribute('aria-current')).toBe(false)
+    expect(within(links).getAllByRole('link').map((link) => link.textContent)).toEqual(['Motion', 'Ask for a component'])
+    // Relight is its own app, reached from the header.
+    expect(screen.queryByRole('link', { name: /^Relight/ })).toBeNull()
   })
 
   it('shows the same foot in the pattern sidebar', () => {
     sidebar(<PatternSidebar current="table" />)
     const aside = screen.getByRole('complementary', { name: 'Patterns' })
     within(aside).getByRole('group', { name: 'Install DIYA' })
-    expect(within(aside).getByRole('link', { name: /^Relight/ }).getAttribute('href')).toBe('/explore?area=pro')
+    expect(within(aside).queryByRole('link', { name: /^Relight/ })).toBeNull()
   })
 
-  it('marks Relight as the current page on its own page, and search never hides it', async () => {
+  it('keeps the foot while a search finds nothing', async () => {
     const user = userEvent.setup()
-    sidebar(<AtomicSidebar page="pro" />)
-    expect(proEntry().getAttribute('aria-current')).toBe('page')
+    sidebar(<AtomicSidebar page="motion" />)
+    expect(screen.getByRole('link', { name: 'Motion' }).getAttribute('aria-current')).toBe('page')
     expect(screen.getByRole('navigation', { name: 'Choose a component' }).querySelector('[aria-current]')).toBeNull()
     await user.type(screen.getByRole('searchbox', { name: 'Search components' }), 'no such thing')
     screen.getByText('No components, patterns or screens match “no such thing”.')
-    expect(proEntry().getAttribute('aria-current')).toBe('page')
+    expect(screen.getByRole('link', { name: 'Motion' }).getAttribute('aria-current')).toBe('page')
   })
 })
 

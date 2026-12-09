@@ -36,7 +36,7 @@ export function CatalogFrame({
       {children}
       <ReferencePanel path={path} />
       <OrielDoor path={path} />
-      <aside className="catalog-below" aria-label="Install, requests and Relight">
+      <aside className="catalog-below" aria-label="Install and requests">
         <SidebarFoot placement="below" page={area === 'pro' || area === 'motion' ? area : undefined} />
       </aside>
       <SiteFooter />
