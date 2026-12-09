@@ -208,10 +208,10 @@ describe('the Relight page in the catalog', () => {
     )
   }
 
-  it('reuses the three steps, links the parts, and ends with the waitlist', async () => {
+  it('reuses the three steps, links the parts, and opens Relight', async () => {
     const { container } = page()
     await act(async () => {})
-    screen.getByRole('heading', { level: 1, name: 'From a sketch to a screen you own.' })
+    screen.getByRole('heading', { level: 1, name: 'Convert a picture to a screen.' })
     const steps = container.querySelector('ol.rl-steps')!
     expect(
       Array.from(steps.children).map((li) => li.querySelector('.rl-step-label')?.textContent?.replace(/^\d/, ''))
@@ -223,21 +223,15 @@ describe('the Relight page in the catalog', () => {
     expect(screen.getByRole('link', { name: 'Table' }).getAttribute('href')).toBe(
       '/explore?area=patterns&pattern=table'
     )
-    const join = screen.getByRole('region', { name: 'Get on the list' })
-    within(join).getByRole('button', { name: 'Join the Relight waitlist' })
-    expect(container.textContent).not.toMatch(/this sidebar|opens soon/)
+    expect(screen.getByRole('link', { name: 'Try one free' }).getAttribute('href')).toBe('/relight')
+    expect(container.querySelector('.rl-try-row')?.textContent).toBe('Try one freeNo card needed.')
   })
 
-  it('hides the whole join block when the list is closed, so no stub is left', async () => {
-    waitlistOpen = false
+  it('has no waitlist and nothing that says Relight is still coming', async () => {
     const { container } = page()
     await act(async () => {})
-    const join = container.querySelector('[data-waitlist-block]')!
-    expect(join.querySelector('[data-waitlist-closed]')).not.toBeNull()
-    expect(join.matches(':has([data-waitlist-closed])')).toBe(true)
+    expect(container.querySelector('[data-waitlist-block]')).toBeNull()
     expect(screen.queryByRole('button', { name: 'Join the Relight waitlist' })).toBeNull()
-    expect(container.textContent).not.toMatch(/opens soon|setting it up/i)
-    // The pictures stay.
-    expect(container.querySelector('ol.rl-steps')).not.toBeNull()
+    expect(container.querySelector('article.rl-page')?.textContent).not.toMatch(/coming|soon|waitlist|isn’t ready|\bPro\b/i)
   })
 })
