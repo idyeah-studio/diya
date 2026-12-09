@@ -25,7 +25,9 @@ export function CatalogFrame({
   path: string
   children: ReactNode
 }) {
-  const current = area === 'components' || area === 'patterns' || area === 'screens' ? area : undefined
+  // The header's pill follows the sidebar the page shows: Motion and Relight sit in the Components sidebar.
+  const current =
+    area === 'patterns' || area === 'screens' ? area : area === 'components' || area === 'motion' || area === 'pro' ? 'components' : undefined
   return (
     <div className="catalog-frame" data-area={area}>
       <CatalogHead title={title} path={path} />
