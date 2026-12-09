@@ -96,7 +96,7 @@
 .ld-section-head p { margin: 14px 0 0; font-size: 14px; line-height: 1.5; }
 .site-landing .ld-section-head p { color: var(--site-ink-soft); }
 .ld-sub-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 40px; margin-bottom: 24px; }
-.ld-sub-head h3 { margin: 0; font-size: 18px; font-weight: 500; letter-spacing: -.02em; }
+.ld-sub-head h3 { margin: 0; font-size: 20px; font-weight: 560; font-stretch: 106%; line-height: 1.2; letter-spacing: -.025em; }
 .ld-sub-head p { margin: 8px 0 0; max-width: 84ch; font-size: 14px; line-height: 1.5; text-wrap: pretty; }
 
 /* Finish control: Light or Dark, and Glass as a finish over either. */
@@ -488,3 +488,8 @@
   .ld-pro h2 { max-width: none; }
   .site-landing .site-relight { margin-bottom: 16px; }
 }
+
+/* The coding-agent line sits under the sheet as its own quiet row: the sentence on the left, Glama's badge on the right. */
+.ld-sub-head.ld-agent { align-items: center; margin: 20px 0 0; }
+.ld-sub-head.ld-agent p { margin: 0; max-width: none; }
+.ld-sub-head.ld-agent .ld-badge { margin-top: 0; }

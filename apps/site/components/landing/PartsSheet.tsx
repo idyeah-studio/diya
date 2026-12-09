@@ -35,16 +35,6 @@ export function PartsSheet({ components, patterns }: { components: number; patte
         <div>
           <h3>{components} components.</h3>
           <p>Button to Date Picker, built to work with a keyboard and a screen reader.</p>
-          <p className="ld-real">
-            Using a coding agent? Connect <a href={MCP_PATH}>DIYA’s MCP server</a> once, and your agent looks
-            DIYA up while it writes. It’s also listed on{' '}
-            <a href={GLAMA_LISTING} target="_blank" rel="noopener">Glama</a>.
-          </p>
-          {/* Glama's own badge, served by Glama (the privacy page says so). Drawn at 1.3× its 110×20 so its words
-              read at 14px; no referrer is sent with the request. */}
-          <a className="ld-badge" href={GLAMA_LISTING} target="_blank" rel="noopener">
-            <img src={GLAMA_BADGE} alt="DIYA’s MCP connector and its score on Glama" width={143} height={26} loading="lazy" decoding="async" referrerPolicy="no-referrer" />
-          </a>
         </div>
         <div className="ld-finish" role="group" aria-label="Finish of the sheet below">
           {(['light', 'dark'] as const).map((value) => (
@@ -127,6 +117,18 @@ export function PartsSheet({ components, patterns }: { components: number; patte
           </div>
         </div>
       </DiyaProvider>
+      <div className="ld-sub-head ld-agent">
+        <p className="ld-real">
+          Using a coding agent? Connect <a href={MCP_PATH}>DIYA’s MCP server</a> once, and your agent looks
+          DIYA up while it writes. It’s also listed on{' '}
+          <a href={GLAMA_LISTING} target="_blank" rel="noopener">Glama</a>.
+        </p>
+        {/* Glama's own badge, served by Glama (the privacy page says so). Drawn at 1.3× its 110×20 so its words
+            read at 14px; no referrer is sent with the request. */}
+        <a className="ld-badge" href={GLAMA_LISTING} target="_blank" rel="noopener">
+          <img src={GLAMA_BADGE} alt="DIYA’s MCP connector and its score on Glama" width={143} height={26} loading="lazy" decoding="async" referrerPolicy="no-referrer" />
+        </a>
+      </div>
     </div>
   )
 }
