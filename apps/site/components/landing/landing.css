@@ -132,8 +132,8 @@
 .ld-cell-stage { display: grid; place-items: center; min-width: 0; padding-top: 16px; }
 .ld-cell[data-more] { background: var(--diya-color-hover); }
 .ld-sheet-stage[data-glass='true'] .ld-cell[data-more] { background: color-mix(in srgb, var(--diya-color-raised) 62%, transparent); }
-.ld-cell[data-more] { align-content: end; grid-template-rows: 1fr; }
-.ld-more { align-self: end; font-size: 18px; font-weight: 500; letter-spacing: -.02em; line-height: 1.15; color: var(--diya-color-text); border-radius: 4px; }
+.ld-cell[data-more] { place-items: center; grid-template-rows: 1fr; }
+.ld-more { place-self: center; text-align: center; font-size: 18px; font-weight: 500; letter-spacing: -.02em; line-height: 1.15; color: var(--diya-color-text); border-radius: 4px; }
 .ld-more span { display: inline-block; margin-left: 4px; font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--diya-color-muted); }
 .ld-more:hover span { color: var(--diya-color-text); }
 .ld-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
