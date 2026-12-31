@@ -43,6 +43,12 @@ Each email ends with the query that marks the request answered. Run it after you
   - `update diya_screen_requests set request_text = null, image = null, image_type = null, image_bytes = null, ip_hash = null where (replied_at < now() - interval '90 days' or (replied_at is null and created_at < now() - interval '365 days')) and notify_when_ready and shipped_at is null and created_at >= now() - interval '730 days' and request_text is not null;`
 - The emails that brought requests sit in the `DIYA_REQUESTS_TO` inbox (an alias delivering to a Microsoft 365 mailbox, named on the privacy page) and in Postmark (45 days). The privacy page promises the inbox copy goes on the same schedule as the request's words and picture (90 days after the reply, 365 unanswered), so delete it there too.
 
+## Relight's address
+
+| Variable | Required | What it is | Shape |
+|---|---|---|---|
+| `DIYA_RELIGHT_ORIGIN` | no | The origin of the Relight app's deployment. Set, this site serves that app at `/relight` (a rewrite, so the address stays `diya13.ai`); unset, `/relight` is a 404. Read at build time, so a change needs a new deployment. | `https://….vercel.app` |
+
 ## Migrations
 
 Run each `*.sql` file in this folder once, in order, against the DIYA database (Neon SQL Editor, or `psql "$DIYA_DATABASE_URL" -f db/001_waitlist.sql`). The files are safe to re-run. `003_screen_requests.sql` must run before the gallery's form opens in production. `004_mcp_components.sql` must run before the MCP component counts can land; until it does, each count fails quietly and the agent still gets its answer.
