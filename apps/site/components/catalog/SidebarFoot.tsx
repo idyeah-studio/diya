@@ -7,8 +7,8 @@ import '../community/community.css'
 export type FootPage = 'motion' | 'pro'
 
 /**
- * The foot of both catalog sidebars: the Motion page, the component request
- * page and the Relight entry, as rows like the sidebar's own items, then the
+ * The foot of both catalog sidebars: the Motion page and the component request
+ * page, as rows like the sidebar's own items, then the
  * install command. Search never filters it.
  * Under 900px it moves below the page content (see CatalogFrame);
  * `placement` picks which copy shows.
@@ -25,14 +25,6 @@ export function SidebarFoot({ page, placement }: { page?: FootPage; placement: '
         <li>
           <Link href={ASK_PATH} className="cm-foot-link">
             Ask for a component
-          </Link>
-        </li>
-        <li>
-          <Link href="/explore?area=pro" className="cm-foot-link" aria-current={page === 'pro' ? 'page' : undefined}>
-            Relight<span className="cm-sr">, the DIYA Pro waitlist, </span>
-            <span className="site-soon" data-size="small">
-              Soon
-            </span>
           </Link>
         </li>
       </ul>

@@ -3,7 +3,7 @@ import { CommunityStyles } from '../community/CommunityStyles'
 import { ASK_PATH, CHANGELOG_PATH, CRIT8_URL, MCP_PATH, STUDIO } from '../community/links'
 import { TrustBlock } from '../community/TrustBlock'
 import { FlameMark } from './FlameMark'
-import { GITHUB_URL, LICENSE_URL, NPM_URL } from './links'
+import { GITHUB_URL, LICENSE_URL, NPM_URL, RELIGHT_PATH } from './links'
 import { SiteStyles } from './SiteStyles'
 
 /**
@@ -78,9 +78,9 @@ export function SiteFooter() {
             <h2 id="site-foot-studio">Studio</h2>
             <ul>
               <li>
-                <Link href="/#pro">
-                  Relight <small>Waitlist</small>
-                </Link>
+                <a href={RELIGHT_PATH} target="_blank" rel="noopener">
+                  Relight
+                </a>
               </li>
               <li>
                 <Link href="/privacy">Privacy</Link>

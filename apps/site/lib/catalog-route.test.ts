@@ -57,7 +57,10 @@ describe('Catalog route selection', () => {
   })
 
   it('opens each area’s initial page when no item is selected', () => {
-    expect(resolveCatalogRoute({})).toEqual({ area: 'patterns', id: 'page-header' })
+    expect(resolveCatalogRoute({})).toEqual({ area: 'components', id: 'button' })
+    expect(resolveCatalogRoute({ area: 'patterns' })).toEqual({ area: 'patterns', id: 'page-header' })
+    expect(resolveCatalogRoute({ component: 'select' })).toEqual({ area: 'components', id: 'select' })
+    expect(resolveCatalogRoute({ pattern: 'table' })).toEqual({ area: 'patterns', id: 'table' })
     expect(resolveCatalogRoute({ area: 'components' })).toEqual({
       area: 'components',
       id: 'button',
@@ -71,7 +74,7 @@ describe('Catalog route selection', () => {
         redirect: '/explore?area=components',
       })
     for (const pattern of ['removed-pattern', ''])
-      expect(resolveCatalogRoute({ pattern })).toEqual({ redirect: '/explore' })
+      expect(resolveCatalogRoute({ pattern })).toEqual({ redirect: '/explore?area=patterns' })
     expect(resolveCatalogRoute({ area: 'unknown', pattern: 'table' })).toEqual({
       redirect: '/explore',
     })
@@ -84,7 +87,7 @@ describe('Catalog route selection', () => {
     expect(resolveCatalogRoute({ component: 'dialog' })).toEqual({
       redirect: '/explore?pattern=dialog',
     })
-    expect(resolveCatalogRoute({ pattern: 'filter-bar' })).toEqual({ redirect: '/explore' })
+    expect(resolveCatalogRoute({ pattern: 'filter-bar' })).toEqual({ redirect: '/explore?area=patterns' })
     expect(
       resolveCatalogRoute({ area: 'components', component: 'combobox', pattern: 'filter-bar' })
     ).toEqual({ area: 'components', id: 'combobox' })
@@ -104,7 +107,7 @@ describe('Catalog route selection', () => {
     expect(resolveCatalogRoute({ area: 'components', component: ['button', 'select'] })).toEqual({
       redirect: '/explore?area=components',
     })
-    expect(resolveCatalogRoute({ pattern: ['table', 'card'] })).toEqual({ redirect: '/explore' })
+    expect(resolveCatalogRoute({ pattern: ['table', 'card'] })).toEqual({ redirect: '/explore?area=patterns' })
     expect(resolveCatalogRoute({ area: 'skills', pattern: ['table', 'card'] })).toEqual({
       area: 'skills',
     })
@@ -174,7 +177,8 @@ describe('Screens routes', () => {
     for (const screen of ['removed-screen', '', '../sign-in', 'Sign-In'])
       expect(resolveCatalogRoute({ area: 'screens', screen }, PREVIEW), screen).toEqual({ redirect: '/explore?area=screens' })
     expect(resolveCatalogRoute({ area: 'screens', screen: ['sign-in', 'sign-up'] }, PREVIEW)).toEqual({ redirect: '/explore?area=screens' })
-    expect(resolveCatalogRoute({ screen: 'sign-in' }, PREVIEW)).toEqual({ area: 'patterns', id: 'page-header' })
+    // Without an area, a screen selector is ignored and the library's starting page opens.
+    expect(resolveCatalogRoute({ screen: 'sign-in' }, PREVIEW)).toEqual({ area: 'components', id: 'button' })
   })
 
   it('gives the gallery and each screen one address and a title', () => {

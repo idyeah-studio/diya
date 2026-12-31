@@ -1,5 +1,7 @@
 export const GITHUB_URL = 'https://github.com/idyeah-studio/diya'
 export const NPM_URL = 'https://www.npmjs.com/package/@idyeah/diya'
+/** Where Relight lives. A plain anchor, never next/link: the page belongs to the Relight app, not to this site. */
+export const RELIGHT_PATH = '/relight'
 export const LICENSE_URL = 'https://github.com/idyeah-studio/diya/blob/main/LICENSE'
 
 export function GitHubIcon({ size = 16 }: { size?: number }) {

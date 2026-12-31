@@ -20,8 +20,8 @@
   }
 }
 
-/* The site header is fixed and 72px tall (64px on phones); the library's
-   panels start 32px below it, as before. */
+/* The site header is fixed: a 56px bar set 12px down (64px on phones); the library's
+   panels start below it. */
 @media (max-width: 760px) {
   :root[data-catalog='true'] body:has(.gallery-study) .catalog-frame .component-library { padding-top: 88px; }
 }
@@ -30,6 +30,9 @@
 /* The header's Appearance control at the site's sizes, not the old catalog
    header's (34px key, 12px captions). */
 :root[data-catalog='true'] body .catalog-frame .site-top-appearance .appearance-popover > summary { width: 40px; height: 40px; }
+@media (min-width: 761px) {
+  :root[data-catalog='true'] body .catalog-frame .site-top-appearance .appearance-popover > summary { width: 34px; height: 34px; }
+}
 :root[data-catalog='true'] body .catalog-frame .site-menu-appearance .appearance-popover > summary { width: auto; height: 48px; }
 :root[data-catalog='true'] body .catalog-frame .site-top .appearance-panel > strong { font-size: 15px; font-weight: 500; }
 :root[data-catalog='true'] body .catalog-frame .site-top .appearance-panel .segmented label > span { font-size: 13px; }

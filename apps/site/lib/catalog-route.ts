@@ -100,7 +100,8 @@ export function resolveCatalogRoute(
   env: Record<string, string | undefined> = process.env
 ): CatalogRouteResult {
   if (Array.isArray(params.area)) return { redirect: '/explore' }
-  const area = catalogArea(params.area)
+  // Plain /explore opens Components, the first pill. An old link that names only a pattern still opens Patterns.
+  const area = params.area === undefined && params.pattern === undefined ? 'components' : catalogArea(params.area)
   // The Relight page's address before it was neutral; shared links still land.
   if (params.area === 'rebuild') return { redirect: '/explore?area=pro' }
   if (params.area && !['components', 'patterns', 'screens', 'skills', 'pro', 'motion'].includes(params.area))
@@ -125,8 +126,8 @@ export function resolveCatalogRoute(
 
   // Preserve old links that moved Dialog into Patterns and retired Filter Bar.
   if (!params.area && params.component === 'dialog') return { redirect: '/explore?pattern=dialog' }
-  if (params.pattern === 'filter-bar') return { redirect: '/explore' }
+  if (params.pattern === 'filter-bar') return { redirect: '/explore?area=patterns' }
   if (params.pattern === undefined) return { area, id: 'page-header' }
   const id = patternIds.find((id) => id === params.pattern)
-  return id ? { area, id } : { redirect: '/explore' }
+  return id ? { area, id } : { redirect: '/explore?area=patterns' }
 }

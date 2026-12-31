@@ -88,10 +88,10 @@ export function mcpContract(response) {
   return { server: body.result.serverInfo.name, version: body.result.serverInfo.version, protocolVersion: body.result.protocolVersion }
 }
 
-/* Each catalog page names itself; /explore opens on Page Header. */
+/* Each catalog page names itself; /explore opens on Button, the first component. */
 function canonicalFor(path) {
   if (path === '/') return [SITE, `${SITE}/`]
-  return [`${SITE}${path === '/explore' ? '/explore?pattern=page-header' : path}`]
+  return [`${SITE}${path === '/explore' ? '/explore?area=components&component=button' : path}`]
 }
 
 function documentContract(html, preview, path) {

@@ -27,24 +27,15 @@ export function PartsSheet({ components, patterns }: { components: number; patte
   const [chosenTheme, setTheme] = useState<Theme | null>(null)
   const [chosenGlass, setGlass] = useState<boolean | null>(null)
   const theme = chosenTheme ?? site.theme
-  const glass = chosenGlass ?? site.glass
+  // Glass starts off here whatever the site is set to: the plain sheet is the first thing to see.
+  const glass = chosenGlass ?? false
 
   return (
     <div className="ld-sheet-block">
       <div className="ld-sub-head">
         <div>
-          <h3>{components} components.</h3>
+          <h3>Components</h3>
           <p>Button to Date Picker, built to work with a keyboard and a screen reader.</p>
-          <p className="ld-real">
-            Using a coding agent? Connect <a href={MCP_PATH}>DIYA’s MCP server</a> once, and your agent looks
-            DIYA up while it writes. It’s also listed on{' '}
-            <a href={GLAMA_LISTING} target="_blank" rel="noopener">Glama</a>.
-          </p>
-          {/* Glama's own badge, served by Glama (the privacy page says so). Drawn at 1.3× its 110×20 so its words
-              read at 14px; no referrer is sent with the request. */}
-          <a className="ld-badge" href={GLAMA_LISTING} target="_blank" rel="noopener">
-            <img src={GLAMA_BADGE} alt="DIYA’s MCP connector and its score on Glama" width={143} height={26} loading="lazy" decoding="async" referrerPolicy="no-referrer" />
-          </a>
         </div>
         <div className="ld-finish" role="group" aria-label="Finish of the sheet below">
           {(['light', 'dark'] as const).map((value) => (
@@ -67,7 +58,7 @@ export function PartsSheet({ components, patterns }: { components: number; patte
         <div className="ld-sheet-stage" data-glass={glass}>
           {glass && (
             <div className="ld-sheet-photo" aria-hidden="true">
-              <Image src="/images/concept-architecture.png" alt="" fill sizes="100vw" quality={70} />
+              <Image src="/images/concept-architecture-landing.png" alt="" fill sizes="100vw" quality={70} />
             </div>
           )}
           <div className="ld-sheet">
@@ -120,13 +111,25 @@ export function PartsSheet({ components, patterns }: { components: number; patte
             </Cell>
             <div className="ld-cell" data-more="">
               <Link className="ld-more" href="/explore?area=components">
-                All {components} components
-                <span>And the {patterns} patterns below. →</span>
+                All {components} components{' '}
+                <span className="ld-index-go" aria-hidden="true">→</span>
               </Link>
             </div>
           </div>
         </div>
       </DiyaProvider>
+      <div className="ld-sub-head ld-agent">
+        <p className="ld-real">
+          Using a coding agent? Connect <a href={MCP_PATH}>DIYA’s MCP server</a> once, and your agent looks
+          DIYA up while it writes. It’s also listed on{' '}
+          <a href={GLAMA_LISTING} target="_blank" rel="noopener">Glama</a>.
+        </p>
+        {/* Glama's own badge, served by Glama (the privacy page says so). Drawn at 1.3× its 110×20 so its words
+            read at 14px; no referrer is sent with the request. */}
+        <a className="ld-badge" href={GLAMA_LISTING} target="_blank" rel="noopener">
+          <img src={GLAMA_BADGE} alt="DIYA’s MCP connector and its score on Glama" width={143} height={26} loading="lazy" decoding="async" referrerPolicy="no-referrer" />
+        </a>
+      </div>
     </div>
   )
 }

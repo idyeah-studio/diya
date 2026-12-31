@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
 import { Appearance, useAppearance } from '../../app/Appearance'
 import { FlameMark } from './FlameMark'
 import { InstallChip } from './InstallChip'
-import { GITHUB_URL, NPM_URL, GitHubIcon } from './links'
+import { GITHUB_URL, NPM_URL, RELIGHT_PATH, GitHubIcon } from './links'
 import { SiteStyles } from './SiteStyles'
 import { SYSTEM_THEME_SCRIPT } from './system-theme'
 
@@ -21,8 +21,8 @@ export type SiteHeaderProps = {
 }
 
 /**
- * The site header, option C: wordmark | Components · Patterns · Screens | GitHub · Appearance.
- * Relight (the DIYA Pro waitlist) never appears here. On phones, GitHub, npm, Copy install and
+ * The site header, option C: wordmark | Components · Patterns · Screens | Relight · GitHub · Appearance.
+ * On phones, Relight, GitHub, npm, Copy install and
  * Appearance move into a menu sheet. Needs an AppearanceProvider above it and
  * a DIYA provider (`.diya-root`) for its colors.
  *
@@ -143,9 +143,12 @@ export function SiteHeader({ current, heroId }: SiteHeaderProps) {
           <div className="site-top-chip" data-shown={chip || undefined} inert={!chip}>
             <InstallChip variant="compact" />
           </div>
-          <a className="site-top-button" href={GITHUB_URL}>
+          {/* Relight is a product, not a part of the library, so it sits here and not in the pill. */}
+          <a className="site-top-relight" href={RELIGHT_PATH} target="_blank" rel="noopener">
+            Try Relight
+          </a>
+          <a className="site-top-button site-top-icon" href={GITHUB_URL} aria-label="GitHub">
             <GitHubIcon />
-            GitHub
           </a>
           {!phone && (
             <div className="site-top-appearance">
@@ -168,6 +171,11 @@ export function SiteHeader({ current, heroId }: SiteHeaderProps) {
         </div>
       </div>
       <div ref={sheet} id={sheetId} className="site-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden={!open}>
+        {/* On a phone the bar only has room for the library, so Relight is the menu's first row. */}
+        <a className="site-menu-row site-menu-relight" href={RELIGHT_PATH} target="_blank" rel="noopener">
+          <span>Relight</span>
+          <small>Try one free</small>
+        </a>
         <a className="site-menu-row" href={GITHUB_URL}>
           <span>GitHub</span>
           <small>idyeah-studio/diya</small>

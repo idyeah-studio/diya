@@ -267,16 +267,15 @@ describe('the launched landing', () => {
       '40+ components and patterns, and 30+ screens for React. Free, MIT, yours to own.',
       'Explore the library',
       'What’s in the package',
-      'One install. Nothing held back for later.',
-      'Relight, Coming to DIYA Pro',
-      'From a sketch to a screen you own.',
-      'Any picture of a screen. A screenshot, a wireframe, a whiteboard photo, a napkin sketch.',
-      'Any kind of app. Dashboards, settings, sign-up flows, landing pages, admin tools.',
-      'Invoices are just the example. The same pieces build a booking tool, a CRM, or your settings page.',
+      'Convert a picture to a screen.',
+      'Try one free',
+      'No card needed.',
+      'Bring any picture of a screen, answer a few questions, and get working DIYA code back.',
+      'A small invoicing app made only from DIYA: four screens, no Tailwind, about 300 lines of its own CSS.',
       'Don’t take the catalog’s word for it. Here’s a whole app.',
       'Adding it to an app you have?',
       'The fine print, in large print.',
-      'Pro’s code needs nothing from us but @idyeah/diya.',
+      'Plus’s code needs nothing from us but @idyeah/diya.',
       'Library screens stay free and MIT. Relight’s screens are yours.',
       'DIYA is made by IDYeah Studio.',
       'First lit on 7 November 2026, the eve of Diwali.',
@@ -285,7 +284,7 @@ describe('the launched landing', () => {
     // The section headings count the package's own API, so they need no edit when it grows.
     const kinds = Object.values(API.items as Record<string, { kind: string }>).map((item) => item.kind)
     const count = (kind: string) => kinds.filter((k) => k === kind).length
-    for (const line of [`${count('component')} components.`, `All ${count('component')} components`, `And the ${count('pattern')} patterns below.`, `${count('pattern')} patterns.`])
+    for (const line of [`${count('component')} components, ${count('pattern')} patterns, `, `All ${count('component')} components`])
       expect(text).toContain(line)
     // The Appearance panel's own copy is phase B's (app/Appearance.tsx).
     const ours = `${container.querySelector('main')?.textContent} ${container.querySelector('footer')?.textContent}`
@@ -307,8 +306,8 @@ describe('the launched landing', () => {
     // The public promises, in order: four since S11.
     expect(Array.from(container.querySelectorAll('section.ld-promise ol > li')).map((li) => li.textContent?.trim())).toEqual([
       'The library stays MIT.',
-      'Pro never gets a component the library lacks.',
-      'Pro’s code needs nothing from us but @idyeah/diya.',
+      'Plus never gets a component the library lacks.',
+      'Plus’s code needs nothing from us but @idyeah/diya.',
       'Library screens stay free and MIT. Relight’s screens are yours.',
     ])
     // Screens: three pictures in the page's theme, each linking its screen, and the way to all of them.
@@ -331,7 +330,7 @@ describe('the launched landing', () => {
 })
 
 describe('site header', () => {
-  it('marks the current library area and keeps Relight out', () => {
+  it('marks the current library area and keeps Relight out of the library pill', () => {
     render(
       <WithAppearance>
         <SiteHeader current="patterns" />
@@ -340,10 +339,15 @@ describe('site header', () => {
     const links = Array.from(screen.getByRole('navigation', { name: 'Library' }).querySelectorAll('a'))
     expect(links.map((a) => a.textContent)).toEqual(['Components', 'Patterns', 'Screens'])
     expect(links.map((a) => a.getAttribute('href'))).toEqual(['/explore?area=components', '/explore?area=patterns', '/explore?area=screens'])
+    // Relight is a product, not a library area: it sits on the right, before GitHub and Appearance.
+    expect(document.querySelector('.site-top-end a.site-top-relight')?.getAttribute('href')).toBe('/relight')
+    // Relight is its own app: every door to it opens a new tab.
+    const doors = Array.from(document.querySelectorAll('a[href="/relight"]'))
+    expect(doors.length).toBeGreaterThan(0)
+    for (const door of doors) expect(door.getAttribute('target')).toBe('_blank')
     expect(links[0].getAttribute('aria-current')).toBeNull()
     expect(links[1].getAttribute('aria-current')).toBe('page')
     expect(links[2].getAttribute('aria-current')).toBeNull()
-    expect(document.body.textContent).not.toContain('Relight')
     expect(screen.getByRole('link', { name: 'GitHub' }).getAttribute('href')).toBe('https://github.com/idyeah-studio/diya')
   })
 
